@@ -1,0 +1,17 @@
+{
+  "name": "context-budget-planner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Allocate token budgets across context-window sections from an INI plan.",
+  "author": "ynmar",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/ini.ts && node --experimental-strip-types --check src/budget.ts && node --experimental-strip-types --check src/cli.ts && node --experimental-strip-types --check tests/budget.test.ts",
+    "test": "node --experimental-strip-types --test tests/budget.test.ts",
+    "plan": "node --experimental-strip-types src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
