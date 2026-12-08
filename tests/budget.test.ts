@@ -40,3 +40,8 @@ test('planBudget rejects minimums larger than the window', () => {
   const sections = parsePlan('[a]\nmin = 700\n[b]\nmin = 400\n');
   assert.throws(() => planBudget(sections, 1000), BudgetError);
 });
+
+test('planBudget rejects a reserve that consumes the window', () => {
+  const sections = parsePlan('[a]\nmax = 1000\n');
+  assert.throws(() => planBudget(sections, 1000, 1000), BudgetError);
+});
